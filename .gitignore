@@ -1,0 +1,13 @@
+# Gerados pelo Claude Code ao carregar o mod
+.claude-plugin/types/
+/tsconfig.json
+
+# Dependências e logs
+node_modules/
+*.log
+
+# Editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

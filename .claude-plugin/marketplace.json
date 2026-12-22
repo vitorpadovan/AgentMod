@@ -1,0 +1,12 @@
+{
+  "name": "claude-agent-mod",
+  "description": "Identificação dos subagentes do Claude Code",
+  "owner": { "name": "Vitor Hugo Padovan Hernandes" },
+  "plugins": [
+    {
+      "name": "agent-type-label",
+      "source": "./",
+      "description": "Mostra o tipo de cada subagente antes da descrição da tarefa"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agent-type-label",
+  "version": "0.1.0",
+  "description": "Mostra o tipo de cada subagente antes da descrição da tarefa",
+  "author": { "name": "Vitor Hugo Padovan Hernandes" },
+  "license": "MIT"
+}
