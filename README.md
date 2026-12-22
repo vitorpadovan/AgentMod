@@ -1,6 +1,16 @@
 # agent-type-label
 
-Mod do [Claude Code](https://claude.com/claude-code) que mostra o tipo de cada subagente antes da descrição da tarefa, inclusive no **Agent map** do VS Code.
+Mod do [Claude Code](https://claude.com/claude-code) que destaca na conversa cada subagente acionado e mostra o tipo dele antes da descrição da tarefa, inclusive no **Agent map** do VS Code.
+
+## O que muda
+
+**Na conversa:** uma faixa verde aparece acima da chamada assim que o Claude aciona um agente, e continua ali depois que ele termina:
+
+```
+▶ Agente acionado: Explore · Mapear rotas da API
+```
+
+**Na descrição da tarefa:** o tipo do agente vem primeiro.
 
 | Sem o mod | Com o mod |
 | --- | --- |
@@ -33,6 +43,8 @@ Depois, abra uma nova conversa. A instalação vale para o seu usuário, em todo
 ## Limitações
 
 - Só recebem o rótulo os agentes iniciados com o mod ativo.
+- A faixa não aparece em chamadas que terminam com erro, como as recusadas, nem para agentes acionados por outros agentes ou por workflows.
+- Com o Focus view do VS Code ligado, a faixa fica dentro do grupo recolhido de ferramentas.
 - Ao reabrir uma conversa no VS Code, o Agent map é remontado com as descrições originais, sem o rótulo.
 - Agentes de workflow e agentes retomados não mudam, pois o Claude Code não permite alterar a descrição deles.
 
@@ -47,7 +59,7 @@ claude plugin uninstall agent-type-label@claude-agent-mod
 
 ## Privacidade
 
-O mod altera apenas a descrição da tarefa. Ele não muda o prompt do agente, não acessa a rede e não lê nem grava arquivos.
+O mod altera apenas a descrição da tarefa e o desenho da chamada na conversa. Ele não muda o prompt do agente, não acessa a rede e não lê nem grava arquivos.
 
 ## Desenvolvimento
 
@@ -69,7 +81,8 @@ claude plugin test .
 | Arquivo | Responsabilidade |
 | --- | --- |
 | `hooks/label.ts` | Formato do rótulo e quais agentes o recebem |
-| `hooks/register.ts` | Ligação com o evento de início de agente |
+| `hooks/call.ts` | Leitura do tipo e da descrição na chamada do agente |
+| `hooks/register.tsx` | Ligação com os eventos do Claude Code e desenho da faixa |
 
 Contribuições são bem-vindas por issue ou pull request.
 
